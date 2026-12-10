@@ -12,6 +12,7 @@ the checks and reports startup time. Exit status 0 means all checks passed.
 | =stage3-check.el= | A file ID becomes a node, a link becomes a backlink, and the index rebuilds from a temporary tree |
 | =stage5-check.el= | A real EPUB opens in nov-mode and renders text for a terminal |
 | =stage7-check.el= | Every live =C-c= binding is in the cheatsheet; no doc teaches a removed key; no config file still points into the old tree |
+| =markdown-check.el= | A real =.md= file opens in markdown-mode, loaded lazily from elpa/ |
 
 The earlier board, dashboard, capture and backup checks were removed with the
 features they covered. The current gates do not write into =~/knowledge=.
@@ -46,6 +47,6 @@ load-seconds=0.143
 #+end_example
 
 Startup time moves a little between runs. =emacs-sync.sh build= exits 0 with
-no warnings. The four checks total 380
+no warnings. The five checks total 384
 assertions. All of them ran against this repository, with the temporary
 Org-roam tree kept outside =~/knowledge=.
