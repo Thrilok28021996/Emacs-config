@@ -47,6 +47,6 @@ load-seconds=0.143
 #+end_example
 
 Startup time moves a little between runs. =emacs-sync.sh build= exits 0 with
-no warnings. The five checks total 384
+no warnings. The five checks total 386
 assertions. All of them ran against this repository, with the temporary
 Org-roam tree kept outside =~/knowledge=.

@@ -17,7 +17,7 @@ auto-save-list/
 backups/
 transient/
 history
-recentf
+/recentf*
 saveplace
 tramp
 custom.el
