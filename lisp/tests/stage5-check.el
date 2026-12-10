@@ -34,7 +34,10 @@
                    (and (zerop (call-process builder nil nil nil my/stage5-epub))
                         (file-exists-p my/stage5-epub))))
 
-(let ((buffer (find-file-noselect my/stage5-epub)))
+;; Bind `recentf-exclude' so the temp fixture never lands in recentf state.
+(let* ((recentf-exclude '(".*"))
+       (recentf-before recentf-list)     ; snapshot before the fixture is opened
+       (buffer (find-file-noselect my/stage5-epub)))
   (with-current-buffer buffer
     (setq nov-text-width 80)
     (my/stage5-check "an .epub buffer uses nov-mode"
@@ -61,7 +64,15 @@
         (my/stage5-check "the chapter text is rendered for a terminal"
                          (string-match-p "Retrieval finds the passages" text)
                          (format "%S" (substring text 0 (min 120 (length text)))))))
-    (kill-buffer)))
+    (kill-buffer))
+  ;; Regression guard for the recentf hygiene fix: the fixture open inside
+  ;; `recentf-exclude' must never enter recentf state.  Only entries new
+  ;; since the snapshot count, so stale state on a polluted host cannot
+  ;; cause a false failure.
+  (my/stage5-check "the fixture stayed out of recentf"
+                   (not (member my/stage5-epub
+                                (cl-set-difference recentf-list recentf-before
+                                                    :test #'equal)))))
 
 (when (file-exists-p my/stage5-epub) (delete-file my/stage5-epub))
 

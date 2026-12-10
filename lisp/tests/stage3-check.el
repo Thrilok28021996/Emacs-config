@@ -30,7 +30,9 @@
   "Run a count query SQL with ARGS and return the number."
   (or (caar (apply #'org-roam-db-query sql args)) 0))
 
-(let* ((tree (make-temp-file "zz-stage3-" t))
+(let* ((recentf-exclude '(".*"))     ; keep test fixtures out of recentf state
+       (recentf-before recentf-list)   ; snapshot before any fixture is opened
+       (tree (make-temp-file "zz-stage3-" t))
        (old-directory org-roam-directory)
        (old-db org-roam-db-location)
        (a (expand-file-name "alpha.org" tree))
@@ -107,7 +109,15 @@
           org-roam-db-location old-db)
     (dolist (buf (list (get-file-buffer a) (get-file-buffer b) (get-file-buffer dash)))
       (when buf (with-current-buffer buf (set-buffer-modified-p nil) (kill-buffer))))
-    (delete-directory tree t)))
+    (delete-directory tree t))
+  ;; Regression guard for the recentf hygiene fix: fixture opens inside
+  ;; `recentf-exclude' must never enter recentf state.  Only entries new
+  ;; since the snapshot count, so stale state on a polluted host cannot
+  ;; cause a false failure.
+  (my/stage3-check "the fixtures stayed out of recentf"
+                   (not (cl-some (lambda (f) (string-prefix-p tree f))
+                                 (cl-set-difference recentf-list recentf-before
+                                                    :test #'equal)))))
 
 (princ (format "\n%d checks, %d failures\n" my/stage3-checks my/stage3-failures))
 (when (> my/stage3-failures 0)
