@@ -123,15 +123,21 @@
                    #'string>)))
     (when dirs (add-to-list 'load-path (car dirs)))))
 
-;; Doom themes, Org-roam, Conda, and Magit are the selected external packages.
+;; Doom themes, Org-roam, Conda, Magit, and markdown-mode are the selected
+;; external packages.
 (dolist (pattern '("doom-themes-[0-9]*" "org-roam-[0-9]*" "emacsql-[0-9]*"
                    "magit-section-[0-9]*" "magit-[0-9]*" "with-editor-[0-9]*"
                    "cond-let-[0-9]*" "llama-[0-9]*"
                    "conda-[0-9]*" "dash-[0-9]*" "s-[0-9]*" "f-[0-9]*"
                    "simple-httpd-[0-9]*" "websocket-[0-9]*" "org-roam-ui-[0-9]*"
                    "nov-[0-9]*" "esxml-[0-9]*"
-                   "pythonic-[0-9]*"))
+                   "pythonic-[0-9]*" "markdown-mode-[0-9]*"))
   (my/add-elpa-package pattern))
+
+;; Markdown: the stock autoloads route .md, .markdown, .mkd, .mdown,
+;; .mkdn, .mdwn, and .mdx to markdown-mode; the mode itself is only
+;; loaded when one of them is first opened.
+(load "markdown-mode-autoloads" nil t)
 
 ;;; Project, version control, compilation, and diagnostics
 

@@ -79,6 +79,7 @@ so those bindings stay but have nothing to talk to in Python buffers.
 - =C-c v a= activates a Conda environment; =C-c v d= deactivates it.
 - =C-c t t= toggles dark and light themes.
 - =.epub= files open in nov-mode, so EPUB text is readable in a terminal.
+- =.md= files open in markdown-mode, loaded lazily from =elpa/=.
 
 * Every C-c binding, from the live keymap
 
